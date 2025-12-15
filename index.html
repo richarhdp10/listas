@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Completa: Fuentes, Enlaces, Bordes, Listas y Modelo de Caja</title>
+
+    <script src="https://use.fontawesome.com/releases/v5.15.4/js/all.js" crossorigin="anonymous"></script>
+
+    <style>
+        /* ================================================= */
+        /* === ESTILOS BASE Y PROPIEDADES GENERALES === */
+        /* ================================================= */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        h1 {
+            font-family: 'Georgia', serif;
+            font-size: 2.5em;
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #3498db;
+            border-left: 5px solid #3498db;
+            padding-left: 10px;
+            margin-top: 40px;
+        }
+
+        /* Estilos de caja genéricos */
+        .caja {
+            padding: 15px;
+            margin: 15px auto;
+            width: 80%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid #ccc;
+            background-color: #fff;
+        }
+
+        /* Estilos de enlaces (Mantenidos) */
+        a:link { color: #2980b9; text-decoration: none; }
+        a:visited { color: #8e44ad; }
+        a:hover { color: #c0392b; text-decoration: underline; background-color: #f1c40f; }
+        a:active { color: #27ae60; background-color: #34495e; }
+
+        /* ================================================= */
+        /* === PROPIEDADES DEL MODELO DE CAJA === */
+        /* ================================================= */
+
+        .contenedor-cajas-modelo {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap; /* Permite que las cajas se envuelvan */
+            padding: 20px;
+            background-color: #ecf0f1;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .caja-modelo {
+            width: 150px;
+            height: 100px;
+            color: white;
+            text-align: center;
+            line-height: 100px;
+            font-weight: bold;
+            border: 3px solid #27ae60;
+            margin: 10px; /* Margen base para separación */
+        }
+
+        /* 1. Margin con cuatro valores: Top Right Bottom Left */
+        .margin-demo {
+            background-color: #f39c12; /* Naranja */
+            /* Muestra un margen desigual */
+            margin: 30px 5px 5px 40px; 
+            line-height: 1.4;
+            padding-top: 15px;
+            height: 85px; /* Ajuste para compensar el padding en el centro */
+        }
+
+        /* 2. Padding con dos valores: Vertical Horizontal */
+        .padding-demo {
+            background-color: #9b59b6; /* Morado */
+            width: auto;
+            height: auto;
+            line-height: 1.4;
+            padding: 20px 50px; 
+            /* Arriba/Abajo: 20px, Izquierda/Derecha: 50px */
+            border: 2px solid #8e44ad;
+            display: inline-block;
+            margin-top: 30px;
+        }
+
+        /* 3. Box-Sizing: border-box */
+        .caja-border-box {
+            width: 170px; 
+            padding: 10px;
+            border: 10px solid #c0392b; 
+            background-color: #e74c3c; /* Rojo */
+            color: white;
+            text-align: center;
+            line-height: 1.4;
+            font-size: 0.9em;
+            height: auto;
+            margin: 10px;
+        }
+
+        .border-box-enabled {
+            box-sizing: border-box; /* El padding y el borde se incluyen dentro del ancho (170px) */
+            background-color: #2ecc71; /* Verde */
+            border-color: #27ae60;
+        }
+        /* Fin de la nueva sección CSS */
+
+
+        /* Estilos de bordes y listas (Mantenidos de secciones anteriores) */
+        .borde-abreviado { border: 5px solid red; }
+        .lista-circulo { list-style-type: circle; }
+        .lista-romana { list-style-type: upper-roman; }
+        .lista-sin-marcador { list-style-type: none; padding-left: 0; }
+        .lista-imagen { list-style-image: url('https://web.archive.org/web/20180908151441im_/http://www.w3schools.com/css/sqpurple.gif'); list-style-type: square; }
+
+    </style>
+</head>
+<body>
+
+    <h1>🧱 Web Demo: Estilos Esenciales de CSS</h1>
+
+    <h2>📦 Modelo de Caja (`margin`, `padding`, `box-sizing`)</h2>
+    <p style="text-align: center;">El modelo de caja define cómo se calcula el espacio de un elemento: **Contenido** -> **Padding** -> **Borde** -> **Margin**.</p>
+    
+    <div class="contenedor-cajas-modelo">
+        <div class="caja-modelo" style="background-color: #34495e;">Caja Base</div>
+        
+        <div class="caja-modelo margin-demo">
+            **Margin:** <br> 30px arriba, 5px derecha, 5px abajo, 40px izquierda.
+        </div>
+        
+        <div class="padding-demo">
+            **Padding:** 20px 50px <br> (Vertical / Horizontal) <br> (El relleno interno aumenta la caja)
+        </div>
+    </div>
+    
+    <h3 style="margin-top: 40px; text-align: center; color: #c0392b;">Comparación: `box-sizing`</h3>
+    <p style="text-align: center;">Controla si el `padding` y el `border` deben sumarse al `width` o incluirse **dentro** de él.</p>
+    <div class="contenedor-cajas-modelo" style="background-color: #ffffff;">
+        
+        <div class="caja-border-box" style="width: 170px;">
+            **content-box (DEFAULT)**
+            <br>Ancho Real = 170px + 20px (Padding) + 20px (Borde) = 210px
+        </div>
+        
+        <div class="caja-border-box border-box-enabled" style="width: 170px;">
+            **border-box**
+            <br>Ancho Real = 170px. El padding y el borde están **DENTRO**.
+        </div>
+    </div>
+
+    <hr>
+    <h2>📝 Resumen de Propiedades Anteriores</h2>
+
+    <h3>Propiedades de Bordes</h3>
+    <div class="caja borde-abreviado">
+        Método Abreviado: **border: 5px solid red;**
+    </div>
+    
+    <h3>Propiedades de Listas</h3>
+    <ul class="lista-circulo" style="max-width: 400px; margin: 10px auto;">
+        <li>List-Style-Type: circle</li>
+        <li class="lista-sin-marcador" style="background: none; color: #c0392b; margin-top: 10px;">List-Style-Type: none (sin viñeta)</li>
+    </ul>
+
+    <h3>Propiedades de Enlaces e Iconos</h3>
+    <p style="text-align: center;">
+        <i class="fas fa-heart" style="color:red; font-size:1.5em;"></i> 
+        <a href="#demo-link">Enlace (prueba a:hover y a:active)</a>
+    </p>
+
+</body>
+</html>
